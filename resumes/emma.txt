@@ -1,0 +1,20 @@
+Emily Wright
+Product Manager
+Email: emily.wright@example.com | Phone: (555) 678-9012
+
+SUMMARY
+Product manager with 6 years of experience leading cross-functional teams in SaaS companies.
+
+SKILLS
+Product Strategy, Roadmapping, Agile/Scrum, JIRA, User Research, SQL
+
+EXPERIENCE
+Senior Product Manager, SoftSuite (2019-Present)
+- Led product strategy for a B2B SaaS platform with 50K+ users
+- Worked closely with engineering on Python-based analytics tools
+
+Product Analyst, GrowthLabs (2017-2019)
+- Analyzed user behavior using SQL and basic Python scripts
+
+EDUCATION
+MBA, Metro Business School (2017)
