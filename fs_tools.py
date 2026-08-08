@@ -182,3 +182,60 @@ def list_files(directory: str, extension: str = None) -> list:
         })
 
     return files
+
+
+def write_file(filepath: str, content: str) -> dict:
+    """
+    Write text content to a file.
+
+    Creates parent directories if they do not exist.
+
+    Args:
+        filepath: Destination file path.
+        content: Text content to write.
+
+    Returns:
+        Dictionary containing success/error status and metadata.
+    """
+
+    path = Path(filepath)
+
+    try:
+        # -------------------------
+        # Create parent directories
+        # -------------------------
+
+        path.parent.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        # -------------------------
+        # Write content
+        # -------------------------
+
+        path.write_text(
+            content,
+            encoding="utf-8"
+        )
+
+        # -------------------------
+        # Get file metadata
+        # -------------------------
+
+        stats = path.stat()
+
+        return {
+            "status": "success",
+            "message": "File written successfully",
+            "filepath": str(path),
+            "size_bytes": stats.st_size
+        }
+
+    except Exception as exc:
+
+        return {
+            "status": "error",
+            "message": f"Failed to write file: {str(exc)}",
+            "filepath": str(path)
+        }
