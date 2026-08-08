@@ -1,6 +1,7 @@
 from pathlib import Path
 from typing import Dict
 from datetime import datetime
+import re
 
 # pyrefly: ignore [missing-import]
 from docx import Document
@@ -239,3 +240,90 @@ def write_file(filepath: str, content: str) -> dict:
             "message": f"Failed to write file: {str(exc)}",
             "filepath": str(path)
         }
+
+def search_in_file(filepath: str, keyword: str) -> dict:
+    """
+    Search for a keyword in a TXT, PDF, or DOCX file.
+
+    The search is case-insensitive and returns
+    surrounding text as context for every match.
+
+    Args:
+        filepath: Path to the file.
+        keyword: Keyword or phrase to search for.
+
+    Returns:
+        Dictionary containing search results and context.
+    """
+
+    # -------------------------
+    # Validate keyword
+    # -------------------------
+
+    if not keyword or not keyword.strip():
+        return {
+            "status": "error",
+            "message": "Keyword cannot be empty"
+        }
+
+    # -------------------------
+    # Read file
+    # -------------------------
+
+    file_result = read_file(filepath)
+
+    if file_result.get("status") != "success":
+        return file_result
+
+    content = file_result.get("content", "")
+
+    # -------------------------
+    # Search configuration
+    # -------------------------
+
+    context_chars = 50
+
+    pattern = re.escape(keyword)
+
+    matches = re.finditer(
+        pattern,
+        content,
+        re.IGNORECASE
+    )
+
+    results = []
+
+    # -------------------------
+    # Extract matches
+    # -------------------------
+
+    for match in matches:
+
+        start = max(
+            0,
+            match.start() - context_chars
+        )
+
+        end = min(
+            len(content),
+            match.end() + context_chars
+        )
+
+        context = content[start:end]
+
+        results.append({
+            "match": match.group(),
+            "context": context.strip()
+        })
+
+    # -------------------------
+    # Final response
+    # -------------------------
+
+    return {
+        "status": "success",
+        "filepath": filepath,
+        "keyword": keyword,
+        "match_count": len(results),
+        "matches": results
+    }
