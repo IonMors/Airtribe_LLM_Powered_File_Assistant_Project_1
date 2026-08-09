@@ -1,0 +1,30 @@
+Olivia Bennett
+
+**Position:** Backend / API Developer  
+**Email:** olivia.bennett@example.com  
+**Phone:** (555) 890-1234  
+
+**Summary:**  
+Backend developer with 4 years of experience building Python-based APIs and internal tooling.  
+
+**Skills:**  
+- Python  
+- FastAPI  
+- Flask  
+- PostgreSQL  
+- Docker  
+- Git  
+- pytest  
+- RESTful API design  
+
+**Experience:**  
+- **Backend Developer, Northgate Systems (2021-Present)**  
+  - Built internal Python tools for automating data validation  
+  - Designed REST APIs with FastAPI for a logistics platform  
+  - Wrote unit and integration tests with pytest  
+
+- **Software Engineer Intern, ByteForge (2020-2021)**  
+  - Assisted in building Python microservices  
+
+**Education:**  
+B.S. Software Engineering, Hillcrest University (2020)

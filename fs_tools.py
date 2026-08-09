@@ -190,6 +190,7 @@ def write_file(filepath: str, content: str) -> dict:
     Write text content to a file.
 
     Creates parent directories if they do not exist.
+    Relative file paths are automatically saved inside the 'summaries' folder.
 
     Args:
         filepath: Destination file path.
@@ -200,6 +201,12 @@ def write_file(filepath: str, content: str) -> dict:
     """
 
     path = Path(filepath)
+
+    # -------------------------
+    # Route relative paths to summaries folder
+    # -------------------------
+    if not path.is_absolute() and "summaries" not in path.parts:
+        path = Path("summaries") / path.name
 
     try:
         # -------------------------
